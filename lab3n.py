@@ -133,15 +133,15 @@ def fitness(  #вища оцінка = краще
 #тут оператори ГА починаються
 
 
-def tournament_select(pop: List[np.ndarray], fits: np.ndarray, k: int) -> np.ndarray:
-    """Турнірний відбір."""
+def tournament_select(pop: List[np.ndarray], fits: np.ndarray, k: int) -> np.ndarray: #турнірний
+
     idxs = np.random.choice(len(pop), size=k, replace=False)  #k індексів без повторів
     best = idxs[np.argmax(fits[idxs])]  #знаходимо індекс найкращого серед обраних
     return pop[best].copy()  #повертаємо копію
 
 
-def one_point_crossover(a: np.ndarray, b: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
-    """Одноточковий кросовер."""
+def one_point_crossover(a: np.ndarray, b: np.ndarray) -> Tuple[np.ndarray, np.ndarray]: #кросовер
+
     if len(a) < 2:  #якщо хромосома надто коротка для розрізу
         return a.copy(), b.copy()
     point = np.random.randint(1, len(a))  #точка розрізу між 1 і n-1
@@ -150,15 +150,13 @@ def one_point_crossover(a: np.ndarray, b: np.ndarray) -> Tuple[np.ndarray, np.nd
     return c1, c2
 
 
-def mutate(bits: np.ndarray, rate: float) -> None:
-    """Побітова мутація in-place."""
+def mutate(bits: np.ndarray, rate: float) -> None: #побітова мутацій тут
+
     mask = np.random.rand(bits.size) < rate  #для кожного біта вирішуємо, чи мутує він
     bits[mask] ^= 1  #інвертуємо вибрані біти
 
 
 #еволюція тут
-
-
 def evolve(  #повертає найкращу знайдену особу і фітнес
     items: List[Item],  #каталог
     incompat_pairs: List[Tuple[int, int]],
@@ -216,9 +214,6 @@ def evolve(  #повертає найкращу знайдену особу і �
 
     assert best_sol is not None  #найкраще рішення має бути визначене
     return best_sol, best_fit
-
-
-#--- завантаження задачі з JSON-файлу ---
 
 
 def load_problem_from_json(path: str) -> Tuple[List[Item], List[Tuple[int, int]], GAConfig]:
@@ -299,3 +294,4 @@ if __name__ == "__main__":
     print("total value:", total_v)
     print("total weight:", total_w)
     print("fitness:", best_fit)
+
